@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Rent-to-own one-bedroom apartments in Lekki Phase 1 for people who work on Lagos Island.">
+    <title>Near Work | Live closer to work</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="wordmark">Near Work</span>
+        <span class="route" aria-label="Work to Home">
+          <span>WORK</span>
+          <span class="line" aria-hidden="true"></span>
+          <span>HOME</span>
+        </span>
+      </header>
+      <main>
+        <section class="hero">
+          <div>
+            <p class="kicker">Lekki Phase 1</p>
+            <h1>Live closer to work.</h1>
+            <p class="intro">Rent-to-own one-bedroom apartments for people who work on the Island. Less time in traffic. More of your evening at home.</p>
+            <a href="#interest" class="cta">Register interest</a>
+            <p class="micro">No payment or reservation.</p>
+          </div>
+          <figure class="home">
+            <img src="images/concept.svg" width="950" height="550" alt="Cutaway of the one-bedroom, with the rooms and openings.">
+            <figcaption>
+              <span>One bedroom</span>
+              <span>Lekki Phase 1</span>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="section" aria-labelledby="apartment">
+          <div>
+            <h2 id="apartment">A place to come home to.</h2>
+            <p>Bedroom with an ensuite, then the living room. A visitors’ toilet and a wash room, then the kitchen.</p>
+          </div>
+          <details>
+            <summary>View the floor plan</summary>
+            <img src="images/plan.svg" width="875" height="535" alt="Floor plan of the one-bedroom. Wall centreline extents: 11 by 5 metres.">
+          </details>
+        </section>
+        <section class="section" id="interest" tabindex="-1" aria-labelledby="register">
+          <div>
+            <h2 id="register">Register interest.</h2>
+            <p>Tell us where you work so we can understand where a shorter commute would make the biggest difference.</p>
+            <p class="micro">No payment or reservation.</p>
+          </div>
+          <div>
+          <form id="interest-form" novalidate>
+            <div class="fields">
+              <label class="field" for="name">
+                Name
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required aria-describedby="name-error">
+                <span id="name-error" class="error"></span>
+              </label>
+              <label class="field" for="contact">
+                Email or WhatsApp
+                <input id="contact" name="contact" type="text" autocomplete="email" maxlength="120" placeholder="One way to reach you" required spellcheck="false" aria-describedby="contact-error">
+                <span id="contact-error" class="error"></span>
+              </label>
+              <label class="field" for="area">
+                Where do you work?
+                <input id="area" name="area" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Oniru or Victoria Island" required aria-describedby="area-error">
+                <span id="area-error" class="error"></span>
+              </label>
+              <label class="field" for="company">
+                Company (optional)
+                <input id="company" name="company" type="text" autocomplete="organization" maxlength="80" placeholder="Employer or organisation">
+              </label>
+            </div>
+            <label class="consent" for="consent">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+              <span>I’m happy to hear from Near Work about the pilot.</span>
+            </label>
+            <span id="consent-error" class="error"></span>
+            <button class="cta" type="submit">Register interest</button>
+          </form>
+          <p id="success" class="success" role="status" tabindex="-1" hidden>You're on the interest list. We'll share updates as the pilot takes shape.</p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <strong>Near Work</strong>
+        <span>Lekki Phase 1 · Lagos, Nigeria</span>
+      </footer>
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
