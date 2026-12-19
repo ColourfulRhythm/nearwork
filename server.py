@@ -12,6 +12,7 @@ DATA = ROOT / "data" / "interest.jsonl"
 PUBLIC = {
     "/", "/index.html", "/favicon.svg", "/css/styles.css",
     "/js/main.js", "/images/concept.svg", "/images/plan.svg",
+    "/images/plan-portrait.svg", "/images/share.jpg",
 }
 
 

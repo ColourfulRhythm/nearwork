@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "mkdir -p public/css public/images public/js && cp index.html favicon.svg public/ && cp css/styles.css public/css/ && cp js/main.js public/js/ && cp images/concept.svg images/plan.svg images/share.jpg public/images/",
+    "build": "mkdir -p public/css public/images public/js && cp index.html favicon.svg public/ && cp css/styles.css public/css/ && cp js/main.js public/js/ && cp images/concept.svg images/plan.svg images/plan-portrait.svg images/share.jpg public/images/",
     "test": "node --test"
   },
   "dependencies": {

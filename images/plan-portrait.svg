@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 923" role="img">
+<title>One bedroom · Lekki Phase 1</title>
+<defs><pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#cfc4b3" opacity=".32"/></pattern></defs>
+<rect width="100%" height="100%" fill="#f7f4ed"/><rect width="100%" height="100%" fill="url(#paper)"/>
+<g transform="translate(324 40) rotate(90)">
+<rect width="833" height="284" fill="#fffdf7"/>
+<rect x="0" y="0" width="148" height="102" fill="#dcece6"/>
+<rect x="530" y="0" width="85" height="120" fill="#dcece6"/>
+<rect x="688" y="0" width="145" height="284" fill="#dcece6"/>
+<rect x="615" y="0" width="73" height="120" fill="#efe5d5"/>
+<rect x="148" y="16" width="30" height="62" fill="#ede4d6" stroke="#756655" stroke-width="3"/>
+<path d="M163 16V78" stroke="#756655" stroke-width="1.5"/>
+<path d="M296 284L296 217" stroke="#9e6a4a" stroke-width="3.5"/>
+<path d="M363 284A67 67 0 0 0 296 217" stroke="#b3967d" fill="none" stroke-width="2"/>
+<path d="M244 78L244 137" stroke="#9e6a4a" stroke-width="3.5"/>
+<path d="M185 78A59 59 0 0 0 244 137" stroke="#b3967d" fill="none" stroke-width="2"/>
+<path d="M600 120L600 65" stroke="#9e6a4a" stroke-width="3.5"/>
+<path d="M545 120A55 55 0 0 1 600 65" stroke="#b3967d" fill="none" stroke-width="2"/>
+<path d="M679 120L679 65" stroke="#9e6a4a" stroke-width="3.5"/>
+<path d="M624 120A55 55 0 0 1 679 65" stroke="#b3967d" fill="none" stroke-width="2"/>
+<path d="M688 146L753 146" stroke="#9e6a4a" stroke-width="3.5"/>
+<path d="M688 211A65 65 0 0 0 753 146" stroke="#b3967d" fill="none" stroke-width="2"/>
+<path d="M25 102H94M30 96H91" stroke="#507470" stroke-width="3"/>
+<path d="M550 0L595 0" stroke="#7d9997" stroke-width="9"/>
+<path d="M550 0L595 0" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M714 0L793 0" stroke="#7d9997" stroke-width="9"/>
+<path d="M714 0L793 0" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M833 87L833 197" stroke="#7d9997" stroke-width="9"/>
+<path d="M833 87L833 197" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M0 25L0 69" stroke="#7d9997" stroke-width="9"/>
+<path d="M0 25L0 69" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M0 141L0 243" stroke="#7d9997" stroke-width="9"/>
+<path d="M0 141L0 243" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M46 284L126 284" stroke="#7d9997" stroke-width="9"/>
+<path d="M46 284L126 284" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M402 284L513 284" stroke="#7d9997" stroke-width="9"/>
+<path d="M402 284L513 284" stroke="#f6fcfa" stroke-width="5"/>
+<path d="M0 0L550 0M595 0L714 0M793 0L833 0M833 0L833 87M833 197L833 284" stroke="#302f2b" stroke-linecap="square" stroke-width="10"/>
+<path d="M148 0L148 102M0 102L28 102M91 102L148 102M148 78L185 78M244 78L260 78" stroke="#302f2b" stroke-linecap="square" stroke-width="7"/>
+<path d="M260 78L260 284" stroke="#302f2b" stroke-linecap="square" stroke-width="7"/>
+<path d="M688 0L688 146M688 211L688 284" stroke="#302f2b" stroke-linecap="square" stroke-width="7"/>
+<path d="M615 0L615 120M615 120L624 120M679 120L688 120" stroke="#302f2b" stroke-linecap="square" stroke-width="7"/>
+<path d="M530 0L530 120M530 120L545 120M600 120L615 120M530 202L530 284" stroke="#302f2b" stroke-linecap="square" stroke-width="7"/>
+<path d="M0 0L0 25M0 69L0 141M0 243L0 284M0 284L46 284M126 284L296 284M363 284L402 284M513 284L833 284" stroke="#302f2b" stroke-linecap="square" stroke-width="10"/>
+<path d="M330 317V295m-8 9 8-9 8 9" stroke="#b74a2f" stroke-width="3" fill="none"/>
+</g>
+<g font-family="Manrope, Arial, sans-serif" fill="#282b27" font-weight="600" text-anchor="middle">
+<text x="134" y="170.5" font-size="22" fill="#282b27">Bedroom</text>
+<text x="273" y="120.1" font-size="18" fill="#30574f">En suite</text>
+<text x="285" y="268.1" font-size="15" fill="#6e665d">Lobby</text>
+<text x="189" y="446.8" font-size="23" fill="#282b27">Living room</text>
+<text x="288" y="608.2" font-size="16" fill="#30574f">Guest</text>
+<text x="288" y="626.7" font-size="16" fill="#30574f">WC</text>
+<text x="287" y="697.4" font-size="16" fill="#695138">Store</text>
+<text x="118" y="654.4" font-size="16" fill="#282b27">Washroom</text>
+<text x="235" y="807.1" font-size="21" fill="#30574f">Kitchen</text>
+</g>
+</svg>

@@ -245,36 +245,42 @@ h2 {
   text-wrap: pretty;
 }
 
-.rooms {
+.amenity-title {
+  margin: 24px 0 12px;
+  border-top: 1px solid var(--edge);
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.amenities {
   list-style: none;
   padding: 0;
-  margin: 26px 0 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px 22px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(12px, 1.6vw, 25px);
   font-size: 0.86rem;
   font-weight: 600;
-  counter-reset: room;
 }
 
-.rooms li {
+.amenities li {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
 }
 
-.rooms li::before {
-  counter-increment: room;
-  content: counter(room);
-  background: var(--rust);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+.amenities svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--rust);
 }
 
 .plan {
@@ -461,9 +467,8 @@ section[tabindex="-1"]:focus {
 }
 
 @media (min-width: 801px) and (max-width: 1060px) {
-  .rooms {
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .amenities li {
+    flex-direction: column;
   }
 
   .field input {
@@ -540,13 +545,30 @@ section[tabindex="-1"]:focus {
     padding: 6px;
   }
 
-  .rooms {
+  .amenities {
     font-size: 0.8rem;
-    gap: 12px 14px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .viewer.zoomed picture img {
+    width: 150%;
+    min-width: 0;
   }
 
-  .rooms li {
-    gap: 6px;
+  .plan img {
+    width: auto;
+    height: min(163vw, 630px);
+    margin-inline: auto;
+  }
+
+  .amenities {
+    justify-content: space-between;
+  }
+
+  .amenities li {
+    flex-direction: column;
   }
 }
 
@@ -566,10 +588,6 @@ section[tabindex="-1"]:focus {
 }
 
 @media (max-width: 365px) {
-  .rooms {
-    grid-template-columns: 1fr;
-  }
-
   .route {
     letter-spacing: 0.05em;
     gap: 6px;

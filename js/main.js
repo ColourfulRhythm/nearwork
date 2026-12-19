@@ -17,9 +17,9 @@ document.querySelectorAll(".drawing").forEach((link) => {
   link.addEventListener("click", (event) => {
     if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const image = link.querySelector("img");
+    const image = link.querySelector("picture, img");
     dialog.querySelector("#drawing-title").textContent = link.classList.contains("plan") ? "Floor plan" : "One bedroom";
-    viewer.replaceChildren(image.cloneNode());
+    viewer.replaceChildren(image.cloneNode(true));
     dialog.showModal();
     setZoom(false);
   });
