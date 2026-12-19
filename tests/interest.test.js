@@ -4,12 +4,13 @@ import { createHandler } from "../api/interest.js";
 
 const entry = { name: "Test Resident", contact: "resident@example.com", area: "Lekki Phase 1", consent: true };
 
-async function submit(body, { method = "POST", type = "application/json", save, length } = {}) {
+async function submit(body, { method = "POST", type = "application/json", save, length, origin } = {}) {
   const writes = [];
   const handler = createHandler(save ?? (async (...args) => writes.push(args)));
-  const req = { method, body, headers: { "content-type": type, "content-length": length } };
+  const req = { method, body, headers: { "content-type": type, "content-length": length, origin } };
   const res = {
-    setHeader() {},
+    headers: {},
+    setHeader(name, value) { this.headers[name] = value; },
     status(code) { this.code = code; return this; },
     end() {},
     json(payload) { this.payload = payload; },
@@ -54,6 +55,19 @@ test("only accepts bounded JSON POST requests", async () => {
     assert.equal(code, status);
     assert.equal(writes.length, 0);
   }
+});
+
+test("allows preflight and registration from the original Pages link only for the expected origin", async () => {
+  const origin = "https://colourfulrhythm.github.io";
+  const preflight = await submit(null, { method: "OPTIONS", origin });
+  assert.equal(preflight.code, 204);
+  assert.equal(preflight.headers["Access-Control-Allow-Origin"], origin);
+  assert.equal(preflight.writes.length, 0);
+  const post = await submit(entry, { origin });
+  assert.equal(post.headers["Access-Control-Allow-Origin"], origin);
+  assert.equal(post.code, 201);
+  const other = await submit(null, { method: "OPTIONS", origin: "https://example.com" });
+  assert.equal(other.headers["Access-Control-Allow-Origin"], undefined);
 });
 
 test("a storage failure cannot report success or leak the exception", async () => {

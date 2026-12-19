@@ -119,17 +119,21 @@ form.addEventListener("submit", async (event) => {
     consent: true,
   };
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(entry),
+      signal: controller.signal,
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error("save failed");
   } catch {
-    saveError.textContent = "We couldn’t save your details. Please try again.";
+    saveError.textContent = "We couldn’t confirm your registration. Check your connection and try again.";
     return;
   } finally {
+    clearTimeout(timeout);
     button.disabled = false;
     button.querySelector("span").textContent = "Register interest";
   }
@@ -139,9 +143,8 @@ form.addEventListener("submit", async (event) => {
   success.focus();
 });
 
-// Keep the original mobile test link working on the host with the private API.
+// Pages serves the drawings directly, but registrations always go to the private API.
 if (location.hostname === "colourfulrhythm.github.io") {
-  location.replace(document.querySelector('link[rel="canonical"]').href + location.hash);
-} else {
-  form.hidden = false;
+  form.action = new URL("/api/interest", document.querySelector('link[rel="canonical"]').href);
 }
+form.hidden = false;

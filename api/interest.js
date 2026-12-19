@@ -22,6 +22,14 @@ function registration(body) {
 export function createHandler(save) {
   return async function interest(req, res) {
     res.setHeader("Cache-Control", "no-store");
+    if (req.headers.origin === "https://colourfulrhythm.github.io") {
+      res.setHeader("Access-Control-Allow-Origin", req.headers.origin);
+      if (req.method === "OPTIONS") {
+        res.setHeader("Access-Control-Allow-Methods", "POST");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        return res.status(204).end();
+      }
+    }
     if (req.method !== "POST") {
       res.setHeader("Allow", "POST");
       return res.status(405).end();
