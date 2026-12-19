@@ -3,59 +3,93 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Rent-to-own one-bedroom apartments in Lekki Phase 1 for people who work on Lagos Island.">
+    <meta name="theme-color" content="#f3efe6">
+    <meta name="description" content="Register your interest in a rent-to-own one-bedroom apartment in Lekki Phase 1, Lagos. No payment or reservation.">
+    <meta property="og:title" content="Near Work — Live closer to work.">
+    <meta property="og:description" content="Rent-to-own one-bedroom apartments in Lekki Phase 1, Lagos. Less time in traffic. More of your evening at home.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nearwork-phi.vercel.app/">
+    <meta property="og:image" content="https://nearwork-phi.vercel.app/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A furnished one-bedroom apartment in Lekki Phase 1, shown in cutaway.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://nearwork-phi.vercel.app/">
     <title>Near Work | Live closer to work</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
     <div class="wrap">
       <header>
-        <span class="wordmark">Near Work</span>
-        <span class="route" aria-label="Work to Home">
-          <span>WORK</span>
+        <span class="wordmark">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 28V12L15 4l12 8v16H16V16l7-5M9 28V16L21 8l10 6v14"/>
+          </svg>
+          Near Work
+        </span>
+        <span class="route" role="img" aria-label="Work to home">
+          <span>Work</span>
           <span class="line" aria-hidden="true"></span>
-          <span>HOME</span>
+          <span>Home</span>
         </span>
       </header>
       <main>
         <section class="hero">
           <div>
-            <p class="kicker">Lekki Phase 1</p>
-            <h1>Live closer to work.</h1>
+            <p class="kicker">
+              <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M14 7c0 4-6 9.5-6 9.5S2 11 2 7a6 6 0 0 1 12 0Z"/><circle cx="8" cy="7" r="2"/>
+              </svg>
+              Lekki Phase 1, Lagos
+            </p>
+            <h1>Live closer<br>to work<span>.</span></h1>
             <p class="intro">Rent-to-own one-bedroom apartments for people who work on the Island. Less time in traffic. More of your evening at home.</p>
-            <a href="#interest" class="cta">Register interest</a>
+            <a href="#interest" class="cta">Register interest
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+            </a>
             <p class="micro">No payment or reservation.</p>
           </div>
           <figure class="home">
-            <img src="images/concept.svg" width="950" height="550" alt="Cutaway of the one-bedroom, with the rooms and openings.">
+            <a class="drawing" href="images/concept.svg" aria-label="Enlarge the apartment cutaway">
+              <img src="images/concept.svg" width="950" height="550" alt="Apartment cutaway with the bedroom on the left, living room in the centre and kitchen on the right.">
+              <svg class="expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg>
+            </a>
             <figcaption>
               <span>One bedroom</span>
-              <span>Lekki Phase 1</span>
+              <a href="#layout">View floor plan <span aria-hidden="true">↓</span></a>
             </figcaption>
           </figure>
         </section>
-        <section class="section" aria-labelledby="apartment">
+        <section class="section" id="layout" aria-labelledby="apartment">
           <div>
+            <p class="kicker">The floor plan</p>
             <h2 id="apartment">A place to come home to.</h2>
-            <p>Bedroom with an ensuite, then the living room. A visitors’ toilet and a wash room, then the kitchen.</p>
+            <p>The bedroom has its own bathroom. The living room sits in the middle, with a guest toilet and a separate washroom on the way to the kitchen.</p>
+            <ol class="rooms">
+              <li>En suite bedroom</li>
+              <li>Living room</li>
+              <li>Guest toilet &amp; washroom</li>
+              <li>Kitchen</li>
+            </ol>
           </div>
-          <details>
-            <summary>View the floor plan</summary>
-            <img src="images/plan.svg" width="875" height="535" alt="Floor plan of the one-bedroom. Wall centreline extents: 11 by 5 metres.">
-          </details>
+          <a class="drawing plan" href="images/plan.svg" aria-label="Enlarge the floor plan">
+            <img src="images/plan.svg" width="875" height="475" alt="The floor plan measures 11 by 5 metres between wall centrelines. Room numbers match the list.">
+            <svg class="expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg>
+          </a>
         </section>
         <section class="section" id="interest" tabindex="-1" aria-labelledby="register">
           <div>
             <h2 id="register">Register interest.</h2>
-            <p>Tell us where you work so we can understand where a shorter commute would make the biggest difference.</p>
+            <p>Tell us where you work. We’ll get in touch when we have updates on the Lekki Phase 1 apartments.</p>
             <p class="micro">No payment or reservation.</p>
           </div>
           <div>
-          <form id="interest-form" novalidate>
+          <noscript>Please enable JavaScript to register your interest.</noscript>
+          <form id="interest-form" action="/api/interest" method="post" novalidate hidden>
             <div class="fields">
               <label class="field" for="name">
                 Name
@@ -64,12 +98,12 @@
               </label>
               <label class="field" for="contact">
                 Email or WhatsApp
-                <input id="contact" name="contact" type="text" autocomplete="email" maxlength="120" placeholder="One way to reach you" required spellcheck="false" aria-describedby="contact-error">
+                <input id="contact" name="contact" type="text" autocomplete="email" autocapitalize="none" maxlength="120" placeholder="Email or phone number" required spellcheck="false" aria-describedby="contact-error">
                 <span id="contact-error" class="error"></span>
               </label>
               <label class="field" for="area">
-                Where do you work?
-                <input id="area" name="area" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Oniru or Victoria Island" required aria-describedby="area-error">
+                Office area
+                <input id="area" name="area" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Lekki Phase 1 or VI" required aria-describedby="area-error">
                 <span id="area-error" class="error"></span>
               </label>
               <label class="field" for="company">
@@ -79,10 +113,14 @@
             </div>
             <label class="consent" for="consent">
               <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
-              <span>I’m happy to hear from Near Work about the pilot.</span>
+              <span>I agree to be contacted by Near Work about these apartments.</span>
             </label>
             <span id="consent-error" class="error"></span>
-            <button class="cta" type="submit">Register interest</button>
+            <button class="cta" type="submit">
+              <span>Register interest</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p id="save-error" class="error" role="alert"></p>
           </form>
           <p id="success" class="success" role="status" tabindex="-1" hidden>You're on the interest list. We'll share updates as the pilot takes shape.</p>
           </div>
@@ -93,6 +131,20 @@
         <span>Lekki Phase 1 · Lagos, Nigeria</span>
       </footer>
     </div>
+    <dialog aria-labelledby="drawing-title">
+      <div class="toolbar">
+        <strong id="drawing-title"></strong>
+        <button type="button" aria-label="Zoom in" aria-pressed="false" id="zoom">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path class="plus" d="M10 6v8"/>
+          </svg>
+        </button>
+        <form method="dialog"><button aria-label="Close drawing" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button></form>
+      </div>
+      <div class="viewer" tabindex="0"><img alt=""></div>
+    </dialog>
     <script src="js/main.js"></script>
   </body>
 </html>

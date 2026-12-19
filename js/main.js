@@ -1,5 +1,33 @@
 const form = document.querySelector("#interest-form");
 const success = document.querySelector("#success");
+const saveError = document.querySelector("#save-error");
+const dialog = document.querySelector("dialog");
+const viewer = dialog.querySelector(".viewer");
+const zoom = dialog.querySelector("#zoom");
+
+function setZoom(enabled) {
+  viewer.classList.toggle("zoomed", enabled);
+  zoom.setAttribute("aria-pressed", String(enabled));
+  zoom.setAttribute("aria-label", enabled ? "Zoom out" : "Zoom in");
+  viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2;
+  viewer.scrollTop = (viewer.scrollHeight - viewer.clientHeight) / 2;
+}
+
+document.querySelectorAll(".drawing").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const image = link.querySelector("img");
+    dialog.querySelector("#drawing-title").textContent = link.classList.contains("plan") ? "Floor plan" : "One bedroom";
+    viewer.replaceChildren(image.cloneNode());
+    dialog.showModal();
+    setZoom(false);
+  });
+});
+zoom.addEventListener("click", () => setZoom(!viewer.classList.contains("zoomed")));
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
 
 const rules = [
   {
@@ -15,7 +43,7 @@ const rules = [
       const contact = value.trim();
       const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
       const digits = contact.replace(/\D/g, "");
-      const phone = digits.length >= 10 && digits.length <= 15;
+      const phone = /^\+?[\d ()-]+$/.test(contact) && digits.length >= 10 && digits.length <= 15;
       if (!email && !phone) return "Add an email or a WhatsApp number.";
       return "";
     },
@@ -25,10 +53,9 @@ const rules = [
     check(value) {
       const area = value.trim();
       if (area.length < 2) return "Add the area where you work.";
-      const streetLike = /street|st\.|road|rd\.|avenue|ave\.|close|crescent|way|boulevard/i.test(area);
-      const words = area.split(/\s+/);
-      if (area.length > 40 || streetLike || (/\d/.test(area) && (area.includes(",") || words.length > 2))) {
-        return "The office area is enough — Oniru or Victoria Island, for example.";
+      const streetLike = /\b(street|st|road|rd|avenue|ave|close|crescent|way|boulevard)\b/i.test(area);
+      if (!/\p{L}/u.test(area) || streetLike || /^\d/.test(area)) {
+        return "Just the area, please — Lekki Phase 1, VI or Ikoyi, for example.";
       }
       return "";
     },
@@ -60,6 +87,9 @@ form.elements.consent.addEventListener("change", () => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const button = form.querySelector("button");
+  if (button.disabled) return;
+  saveError.textContent = "";
   let firstInvalid = null;
 
   rules.forEach((rule) => {
@@ -78,8 +108,8 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const button = form.querySelector("button");
   button.disabled = true;
+  button.querySelector("span").textContent = "Registering…";
 
   const entry = {
     name: form.elements.name.value.trim(),
@@ -90,19 +120,28 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-    const response = await fetch("/api/interest", {
+    const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(entry),
     });
-    if (!response.ok) throw new Error("save failed");
+    if (!response.ok || (await response.json()).ok !== true) throw new Error("save failed");
   } catch {
-    button.disabled = false;
-    showError("consent", "We couldn’t save that. Please try again.");
+    saveError.textContent = "We couldn’t save your details. Please try again.";
     return;
+  } finally {
+    button.disabled = false;
+    button.querySelector("span").textContent = "Register interest";
   }
 
   form.hidden = true;
   success.hidden = false;
   success.focus();
 });
+
+// Keep the original mobile test link working on the host with the private API.
+if (location.hostname === "colourfulrhythm.github.io") {
+  location.replace(document.querySelector('link[rel="canonical"]').href + location.hash);
+} else {
+  form.hidden = false;
+}

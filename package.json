@@ -1,0 +1,12 @@
+{
+  "name": "nearwork",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p public/css public/images public/js && cp index.html favicon.svg public/ && cp css/styles.css public/css/ && cp js/main.js public/js/ && cp images/concept.svg images/plan.svg images/share.jpg public/images/",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
+}
